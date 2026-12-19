@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DineFlow · Menu</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="customer-wrap">
+        <header class="customer-header">
+            <div class="customer-brand">dine<span style="color:var(--orange)">flow.</span></div>
+            <div class="pill" id="tableLabel">Table loading…</div>
+        </header>
+        <section class="hero">
+            <div>
+                <div class="hero-tag">FRESHLY PREPARED · MADE WITH CARE</div>
+                <h1>Good food. Great moments.</h1>
+                <p>Explore our menu and order right from your table.</p>
+            </div>
+            <div style="font-size:50px">🍽️</div>
+        </section>
+        <div class="eyebrow">OUR MENU</div>
+        <div id="categories" class="catbar"></div>
+        <div id="menuGrid" class="menu-grid"></div><button class="cart-fab" onclick="openCart()">View your order <span
+                class="cart-count" id="cartCount">0</span></button>
+    </div>
+    <div id="cartModal" class="modal-back">
+        <div class="modal">
+            <div class="panel-head">
+                <h2>Your order</h2><button class="btn light" onclick="closeCart()">✕</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="field" style="margin-top:16px"><label>SPECIAL INSTRUCTIONS (OPTIONAL)</label><textarea
+                    id="orderNotes" rows="2" placeholder="Any preferences for the kitchen?"></textarea></div>
+            <div class="order-line" style="font-size:17px"><b>Total</b><b id="cartTotal">₹0</b></div>
+            <p class="muted" style="font-size:11px">Payment is not collected online. Please place your order with the
+                restaurant team.</p><button class="btn orange" style="width:100%;padding:14px"
+                onclick="submitOrder()">Submit order →</button>
+        </div>
+    </div>
+    <div id="successModal" class="modal-back">
+        <div class="modal" style="text-align:center">
+            <div style="font-size:48px">🎉</div>
+            <h2>Order sent to kitchen!</h2>
+            <p class="muted">Your order number is <b id="successId"></b>. Our team will take care of it.</p><button
+                class="btn" onclick="location.reload()">Done</button>
+        </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="/menu.js"></script>
+</body>
+
+</html>

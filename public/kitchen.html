@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DineFlow · Kitchen Display</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body class="kitchen">
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">dine<span>flow.</span><small>KITCHEN DISPLAY</small></div>
+            <nav class="nav"><a href="/admin.html"><b>▦</b> Admin overview</a><a class="active"
+                    href="/kitchen.html"><b>♨</b> Kitchen orders</a></nav>
+            <div class="side-foot">Live kitchen queue<br>Orders update automatically</div>
+        </aside>
+        <main class="main">
+            <div class="topbar">
+                <div>
+                    <div class="eyebrow">Kitchen operations</div>
+                    <h1 class="h1">Kitchen Display</h1>
+                    <div class="sub">Incoming accepted orders, sorted newest first.</div>
+                </div><button class="btn" onclick="load()">↻ Refresh</button>
+            </div>
+            <div class="stats">
+                <div class="stat"><label>New</label><strong id="newCount">0</strong></div>
+                <div class="stat"><label>Preparing</label><strong id="prepCount">0</strong></div>
+                <div class="stat"><label>Ready</label><strong id="readyCount">0</strong></div>
+                <div class="stat"><label>All active</label><strong id="activeCount">0</strong></div>
+            </div>
+            <div class="panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>Active kitchen tickets</h2>
+                        <div class="sub">Move each ticket through preparation.</div>
+                    </div><span class="pill ready">LIVE</span>
+                </div>
+                <div id="kitchenOrders" class="orders"></div>
+            </div>
+        </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/kitchen.js"></script>
+</body>
+
+</html>

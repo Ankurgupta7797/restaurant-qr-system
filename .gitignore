@@ -1,0 +1,5 @@
+node_modules/
+dineflow.sqlite
+dineflow.sqlite-shm
+dineflow.sqlite-wal
+.env

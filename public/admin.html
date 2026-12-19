@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>DineFlow · Admin</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+
+<body>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="brand">dine<span>flow.</span><small>RESTAURANT OS</small></div>
+            <nav class="nav"><a class="active" href="/admin.html"><b>▦</b> Overview</a><a href="#orders"
+                    onclick="showSection('orders')"><b>▤</b> Orders</a><a href="#tables"
+                    onclick="showSection('tables')"><b>▦</b> Tables & QR</a><a href="#menu"
+                    onclick="showSection('menu')"><b>☷</b> Menu</a><a href="/kitchen.html"><b>♨</b> Kitchen Display</a>
+            </nav>
+            <div class="side-foot">Premium Restaurant Management<br>Version 1.0 · Local workspace</div>
+        </aside>
+        <main class="main">
+            <div class="topbar">
+                <div>
+                    <div class="eyebrow">Restaurant overview</div>
+                    <h1 class="h1">Good evening, Admin</h1>
+                    <div class="sub">Here’s what’s happening in your restaurant today.</div>
+                </div>
+                <div class="avatar">AD</div>
+            </div>
+            <section id="overview">
+                <div class="stats">
+                    <div class="stat"><label>Orders today</label><strong id="today">0</strong><small>Live order
+                            count</small></div>
+                    <div class="stat"><label>Active orders</label><strong id="active">0</strong><small>Need
+                            attention</small></div>
+                    <div class="stat"><label>Occupied tables</label><strong id="occupied">0 / 20</strong><small>Current
+                            table usage</small></div>
+                    <div class="stat"><label>Total orders</label><strong id="total">0</strong><small>All time</small>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Live order queue</h2>
+                            <div class="sub">Incoming customer orders</div>
+                        </div><button class="btn light" onclick="loadAll()">↻ Refresh</button>
+                    </div>
+                    <div id="liveOrders" class="orders"></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Table overview</h2>
+                            <div class="sub">20 unique QR-enabled tables</div>
+                        </div><button class="btn" onclick="showSection('tables')">Manage tables →</button>
+                    </div>
+                    <div id="miniTables" class="grid"></div>
+                </div>
+            </section>
+            <section id="orders" hidden>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>All orders</h2>
+                            <div class="sub">Accept, reject and update kitchen progress</div>
+                        </div><select id="orderFilter" onchange="loadOrders()"
+                            style="padding:9px;border:1px solid var(--line);border-radius:9px">
+                            <option value="all">All statuses</option>
+                            <option value="new">New</option>
+                            <option value="accepted">Accepted</option>
+                            <option value="preparing">Preparing</option>
+                            <option value="ready">Ready</option>
+                            <option value="served">Served</option>
+                            <option value="completed">Completed</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div id="allOrders" class="orders"></div>
+                </div>
+            </section>
+            <section id="tables" hidden>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Tables & QR codes</h2>
+                            <div class="sub">Download and print a unique QR for every table.</div>
+                        </div><button class="btn" onclick="downloadAllQR()">↓ Download all QR</button>
+                    </div>
+                    <div id="tablesGrid" class="grid"></div>
+                </div>
+            </section>
+            <section id="menu" hidden>
+                <div class="panel">
+                    <div class="panel-head">
+                        <div>
+                            <h2>Menu management</h2>
+                            <div class="sub">Add dishes, update prices and control availability.</div>
+                        </div><button class="btn orange" onclick="openAdd()">+ Add menu item</button>
+                    </div>
+                    <div style="overflow:auto">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ITEM</th>
+                                    <th>CATEGORY</th>
+                                    <th>PRICE</th>
+                                    <th>TYPE</th>
+                                    <th>AVAILABILITY</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="menuRows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="modal" class="modal-back">
+        <div class="modal">
+            <div class="panel-head">
+                <h2 id="modalTitle">Add menu item</h2><button class="btn light" onclick="closeModal()">✕</button>
+            </div>
+            <form id="itemForm">
+                <div class="field"><label>ITEM NAME</label><input name="name" required placeholder="e.g. Paneer Tikka">
+                </div>
+                <div class="field"><label>DESCRIPTION</label><textarea name="description" rows="2"
+                        placeholder="Describe the dish"></textarea></div>
+                <div class="form-row">
+                    <div class="field"><label>PRICE (₹)</label><input name="price" type="number" min="0" required></div>
+                    <div class="field"><label>CATEGORY</label><select name="category">
+                            <option>Starters</option>
+                            <option>Main Course</option>
+                            <option>Breads</option>
+                            <option>Rice & Biryani</option>
+                            <option>Beverages</option>
+                            <option>Desserts</option>
+                        </select></div>
+                </div>
+                <div class="form-row">
+                    <div class="field"><label>FOOD TYPE</label><select name="type">
+                            <option value="veg">Vegetarian</option>
+                            <option value="nonveg">Non-vegetarian</option>
+                        </select></div>
+                    <div class="field"><label>IMAGE URL</label><input name="image" placeholder="https://..."></div>
+                </div><button class="btn orange" type="submit">Save menu item</button>
+            </form>
+        </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/admin.js"></script>
+</body>
+
+</html>
