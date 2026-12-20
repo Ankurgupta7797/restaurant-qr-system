@@ -1,20 +1,19 @@
 {
   "name": "dineflow-restaurant-management",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "QR table ordering, restaurant admin and kitchen display system",
+  "description": "QR table ordering, daily offers, admin and kitchen kanban",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js"
   },
   "dependencies": {
-    "better-sqlite3": "^11.7.0",
     "express": "^4.21.2",
     "qrcode": "^1.5.4",
     "socket.io": "^4.8.1"
   },
   "engines": {
-    "node": "22.x"
+    "node": ">=18"
   }
 }

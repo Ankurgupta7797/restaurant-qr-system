@@ -1,36 +1,34 @@
-# DineFlow — Restaurant Management System
+# DineFlow Restaurant Management v2
 
-A QR-based restaurant ordering starter application with a customer menu, admin dashboard, 20 unique table QR codes, order workflow and kitchen display. No online payment integration is included.
+## Features
+- 20 unique table QR codes.
+- Customer name and mobile number gate before menu access.
+- Today's offers and combo offers controlled by Admin.
+- Menu categories, food images, cart quantity +/- controls and order notes.
+- Admin order Kanban: New, Accepted, Preparing, Ready, Served, Completed, Rejected.
+- Kitchen Kanban: Accepted, Preparing, Ready, Served.
+- Bill generation on order completion and printable bill page.
+- Finance & Tax Settings for business details, GSTIN, CGST/SGST/IGST, other tax, service charge, discount and invoice prefix.
+- Printed invoices show a saved tax calculation snapshot; later setting changes do not rewrite already-generated bills.
+- No online payment gateway.
 
 ## Requirements
-- Node.js 18 or newer
-- Windows, macOS or Linux
+- Node.js 18 or newer (Node 22 recommended).
 
-## Run locally
-1. Extract the ZIP.
-2. Open this folder in VS Code or a terminal.
-3. Run `npm install`
-4. Run `npm start`
-5. Open `http://localhost:3000`
+## Install and run
+1. Extract this ZIP.
+2. Open the `dineflow-pro` folder in VS Code.
+3. Run `npm install`.
+4. Run `npm run dev` (or `npm start`).
+5. Open `http://localhost:3000`.
 
-## Screens
-- `/admin.html` — Admin dashboard, orders, table QR management and menu management
-- `/menu.html?table=...` — Customer menu. Open using a table's QR code.
-- `/kitchen.html` — Kitchen display for accepted/preparing/ready orders
+## Important
+This version uses a local JSON data file (`dineflow-data.json`) instead of a native SQLite module. This avoids the Python / node-gyp build dependency that caused the previous installation error. The JSON file is created automatically on first run. Back it up to preserve local restaurant data.
 
-## Included functionality
-- SQLite database is created automatically as `dineflow.sqlite`.
-- First run seeds 20 tables with unique, random QR tokens.
-- First run seeds sample menu categories and sample food items.
-- QR PNGs are generated dynamically by `/api/qr/:id` and encode the current server URL and unique table token.
-- Customer orders are stored in SQLite and pushed to admin/kitchen screens through Socket.IO.
-- Admin can accept/reject orders, update status, add menu items, hide/show and delete menu items.
-- Kitchen can move accepted orders to preparing, ready and served.
-- There is no payment gateway, payment collection or checkout payment step.
+## Admin pages
+- Admin: `http://localhost:3000/admin.html`
+- Kitchen: `http://localhost:3000/kitchen.html`
+- Finance & Tax: Admin sidebar → Finance & Tax.
+- Customer: scan one of the generated table QR codes.
 
-## Important before production
-This is a functional local starter, not a hardened public SaaS deployment. Before exposing it to the internet, add admin/kitchen authentication and role permissions, input rate limiting, CSRF/origin protections, audit logs, database backups, HTTPS, image upload/storage, and operational monitoring. Replace demo menu photos with restaurant-owned/licensed images. QR codes should be printed only after deploying to the final public domain. If the public domain changes, regenerate and reprint the QR codes.
-
-## Notes
-- The sample menu photos load from Unsplash and require internet access. Replace their URLs with your own image URLs in Menu Management or directly in the database.
-- Database file: `dineflow.sqlite` (created automatically in the project root).
+For QR codes, open Admin > Tables & QR and download or print the unique code for each table.
