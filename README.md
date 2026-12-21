@@ -32,3 +32,11 @@ This version uses a local JSON data file (`dineflow-data.json`) instead of a nat
 - Customer: scan one of the generated table QR codes.
 
 For QR codes, open Admin > Tables & QR and download or print the unique code for each table.
+
+
+## Added customer order follow-up and waiter alerts
+- Customer's active order is saved in the same browser session after placing an order.
+- Customer can track the current status and add extra items to the same open order.
+- Call waiter button sends a live alert to the Admin panel; admin can mark it attended.
+- Admin Orders Kanban uses compact ticket cards. Click a ticket to open its detail modal, update status, add/remove items and save changes.
+- Bill printing uses an embedded same-page frame and an 80mm thermal receipt layout. Select the installed thermal printer in the browser print dialog.
