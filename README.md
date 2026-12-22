@@ -40,3 +40,11 @@ For QR codes, open Admin > Tables & QR and download or print the unique code for
 - Call waiter button sends a live alert to the Admin panel; admin can mark it attended.
 - Admin Orders Kanban uses compact ticket cards. Click a ticket to open its detail modal, update status, add/remove items and save changes.
 - Bill printing uses an embedded same-page frame and an 80mm thermal receipt layout. Select the installed thermal printer in the browser print dialog.
+
+
+## Compact local POS layout and order history
+- Admin and kitchen screens use a denser, system-font layout with reduced outer margins, header height, card padding and gaps.
+- Admin and kitchen Kanban boards wrap into multiple columns instead of requiring horizontal scrolling on standard desktop widths.
+- Admin sidebar includes **Order History**, with from/to date filters and search by customer name, mobile, table or order number.
+- Open an order from history to inspect its full items and details.
+- The order history is stored in the local JSON data file alongside the existing order records.

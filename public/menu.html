@@ -56,7 +56,7 @@
           rows="2" placeholder="Any preferences for the kitchen?"></textarea></div>
       <div class="order-line" style="font-size:17px"><b>Total</b><b id="cartTotal">₹0</b></div>
       <p class="muted" style="font-size:11px">No online payment. Please pay at the restaurant counter.</p><button
-        class="btn orange full" onclick="submitOrder()">Place order →</button>
+        id="placeOrderBtn" class="btn orange full" onclick="submitOrder()">Place order →</button>
     </div>
   </div>
   <div id="successModal" class="modal-back">
@@ -74,6 +74,14 @@
       </div>
       <div id="addonItems" class="addon-items"></div><button class="btn orange full" onclick="submitAddon()">Add to my
         existing order</button>
+    </div>
+  </div>
+  <div id="billModal" class="modal-back">
+    <div class="modal bill-view-modal">
+      <div class="panel-head">
+        <h2>Your bill</h2><button class="btn light" onclick="closeBill()">✕</button>
+      </div>
+      <div id="customerBill"></div><button class="btn orange full" onclick="window.print()">Print bill</button>
     </div>
   </div>
   <div id="toast" class="toast"></div>

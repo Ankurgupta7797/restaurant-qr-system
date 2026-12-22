@@ -17,18 +17,17 @@
           href="#tables" onclick="showSection('tables');return false"><b>▦</b> Tables & QR</a><a href="#menu"
           onclick="showSection('menu');return false"><b>☷</b> Menu</a><a href="#offers"
           onclick="showSection('offers');return false"><b>✦</b> Offers & Combos</a><a href="#finance"
-          onclick="showSection('finance');return false"><b>₹</b> Finance & Tax</a><a href="/kitchen.html"><b>♨</b>
+          onclick="showSection('finance');return false"><b>₹</b> Finance & Tax</a><a href="#history"
+          onclick="showSection('history');return false"><b>◷</b> Order History</a><a href="/kitchen.html"><b>♨</b>
           Kitchen Display</a></nav>
       <div class="side-foot">Premium Restaurant Management<br>Version 2.0 · Local workspace</div>
     </aside>
     <main class="main">
-      <div class="topbar">
-        <div>
-          <div class="eyebrow">Restaurant overview</div>
-          <h1 class="h1">Restaurant Dashboard</h1>
-          <div class="sub">Live orders, kitchen progress and daily operations.</div>
+      <div class="topbar compact-topbar">
+        <h1 class="h1">Overview</h1>
+        <div class="topbar-tools"><span class="local-indicator">● LOCAL SYSTEM</span>
+          <div class="avatar">AD</div>
         </div>
-        <div class="avatar">AD</div>
       </div>
       <section id="overview">
         <div class="stats">
@@ -60,12 +59,8 @@
         </div>
       </section>
       <section id="orders" hidden>
-        <div class="section-intro">
-          <div>
-            <div class="eyebrow">ORDER MANAGEMENT</div>
-            <h2>Orders Kanban</h2>
-            <p class="sub">Track every order by its current status. Move cards as work progresses.</p>
-          </div><button class="btn light" onclick="loadOrders()">↻ Refresh board</button>
+        <div class="section-intro compact-section-head">
+          <h2>Orders Kanban</h2><button class="btn light" onclick="loadOrders()">↻ Refresh</button>
         </div>
         <div id="adminBoard" class="kanban-board"></div>
         <div class="panel" style="margin-top:20px">
@@ -126,13 +121,8 @@
         </div>
       </section>
       <section id="finance" hidden>
-        <div class="section-intro">
-          <div>
-            <div class="eyebrow">BUSINESS CONFIGURATION</div>
-            <h2>Finance & Tax Settings</h2>
-            <p class="sub">Set your restaurant details, GST rates and invoice preferences. These settings are applied to
-              newly generated bills.</p>
-          </div><button class="btn light" onclick="loadFinance()">↻ Reload</button>
+        <div class="section-intro compact-section-head">
+          <h2>Finance & Tax Settings</h2><button class="btn light" onclick="loadFinance()">↻ Reload</button>
         </div>
         <form id="financeForm">
           <div class="panel">
@@ -205,6 +195,40 @@
                 class="muted">Changes apply to bills generated after saving.</span></div>
           </div>
         </form>
+      </section>
+      <section id="history" hidden>
+        <div class="section-intro compact-section-head">
+          <h2>Order History</h2><button class="btn light" onclick="loadHistory()">↻ Refresh</button>
+        </div>
+        <div class="panel history-panel">
+          <div class="history-filters">
+            <div class="field"><label>FROM DATE</label><input type="date" id="historyFrom"></div>
+            <div class="field"><label>TO DATE</label><input type="date" id="historyTo"></div>
+            <div class="field history-search"><label>SEARCH CUSTOMER / MOBILE / ORDER / TABLE</label><input
+                id="historyQuery" placeholder="Search order history..."></div><button class="btn orange history-go"
+              onclick="loadHistory()">Apply filters</button><button class="btn light history-go"
+              onclick="resetHistory()">Clear</button>
+          </div>
+          <div class="history-summary" id="historySummary">All orders</div>
+          <div class="history-table-wrap">
+            <table class="table history-table">
+              <thead>
+                <tr>
+                  <th>ORDER</th>
+                  <th>DATE & TIME</th>
+                  <th>TABLE</th>
+                  <th>CUSTOMER</th>
+                  <th>MOBILE</th>
+                  <th>ITEMS</th>
+                  <th>STATUS</th>
+                  <th>TOTAL</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="historyRows"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
     </main>
   </div>
