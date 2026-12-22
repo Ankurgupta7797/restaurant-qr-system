@@ -2884,7 +2884,7 @@ body {
 }
 
 @media print {
-  body * {
+  body:has(#billModal) * {
     visibility: hidden !important
   }
 
